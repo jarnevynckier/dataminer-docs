@@ -8,7 +8,10 @@ description: "Deploy an app built with the DataMiner App Agent to your DataMiner
 When the [DataMiner App Agent](xref:AIAgent_App_Agent) has finished a build, it tells you the name of the **build folder** in your workspace, e.g., `site-overview`. That folder contains everything the app needs. This page explains how to add it to your DataMiner System.
 
 > [!NOTE]
-> At present, deploying an app is a manual procedure: there is no upload button in DataMiner, and apps do not automatically appear on the DataMiner landing page. See [Current limitations](#current-limitations).
+> DataMiner web apps 10.7.1 is scheduled to introduce *Add* > *Upload App* on the landing page. The [10.7.1 preview release notes](xref:Web_apps_Feature_Release_10.7.1) also list planned main-release updates. Upload requires a ZIP package with an `App.info.json` file and uses a different hosting and authentication model. Check the release notes and verify that your app is compatible before using this option. The steps below describe the manual `Public` folder deployment.
+
+> [!WARNING]
+> The direct deployment and sign-in instructions below depend on the app's authentication implementation. DataMiner web apps 10.7.1 changes the `DMAConnection` cookie and authentication flow. Test and adapt the app for your version before deployment; copying or uploading an existing build does not by itself make it compatible.
 
 ## Step 1: Check the build folder
 
@@ -33,7 +36,10 @@ Before you deploy, check the build folder in your workspace:
 
    For example, the result should be `C:\Skyline DataMiner\Webpages\Public\site-overview\index.html`.
 
-1. If users can connect to more than one DataMiner Agent in the cluster, repeat this on every DataMiner Agent they connect to.
+1. Check that the build is available on every DataMiner Agent users can connect to. See the synchronization note below.
+
+> [!NOTE]
+> **Cluster deployment and synchronization:** From DataMiner 10.5.10/10.6.0 onwards, `Webpages\Public` is synchronized between Agents in a cluster, so a build copied to one Agent can be synchronized to the others. Earlier versions require a separate copy on each Agent. A later issue affecting this synchronization was fixed in 10.5.0 [CU17]/10.6.0 [CU5]/10.6.8. Check the applicable version and verify that the build is available on each Agent before users connect. See [DataMiner folder synchronization](xref:Overview_of_the_different_subfolders) and the [fix details](xref:General_Feature_Release_10.6.8).
 
 ## Step 3: Open the app
 
@@ -56,7 +62,10 @@ In this URL, `%2F` is the encoded form of `/`. After you sign in, DataMiner open
 
 ## Step 4 (optional): Add the app to the DataMiner landing page
 
-Apps built with the App Agent do not appear on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) by themselves. As a workaround, you can create a low-code app that shows your app full screen. That low-code app then appears on the landing page like any other app, and you can use its security settings to control who sees it.
+Apps copied to the `Public` folder do not appear on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) by themselves.
+
+> [!WARNING]
+> As a workaround, you can create a low-code app that shows your app full screen. This requires disabling web component isolation, which lowers browser security. Only use this approach for trusted app content and only when isolation must be disabled.
 
 1. On the DataMiner landing page, [create a new low-code app](xref:Creating_custom_apps), and give it the same name as your app.
 
@@ -66,9 +75,11 @@ Apps built with the App Agent do not appear on the [DataMiner landing page](xref
 
    - *Type*: `Webpage`.
    - *URL*: The relative URL of your app, e.g., `/public/site-overview/index.html`.
-   - *Isolate* (or *Open in sandbox* in older DataMiner versions): Disabled.
+   - *Isolate* (or *Open in sandbox* in older DataMiner versions): Disabled. This option is available for files in `Webpages\Public` from DataMiner 10.4.0 [CU19]/10.5.0 [CU7]/10.5.10 onwards. See [Web component settings](xref:DashboardWeb).
 
-   Because the low-code app already runs in a signed-in session, your app uses the same session, and no second sign-in is needed. Isolation must be disabled for this, which is acceptable because the app is hosted in the DataMiner `Public` folder.
+   The low-code app and the embedded app can share the signed-in session when the app supports the DataMiner version's authentication flow. Test this on your system.
+
+1. In the web component's *Layout* tab, set both *Margin* and *Padding* to `0 px` in the *Spacing* section to remove gaps around the embedded app.
 
 1. Leave the [header bar](xref:LowCodeApps_header_config) of the page disabled, so that only the header of your own app is shown.
 
@@ -84,23 +95,23 @@ Users can now open your app from the landing page. To place it in a specific sec
 
 1. Optionally, make a copy of the current folder on the DataMiner Agent, so that you can roll back if needed.
 
-1. Replace the contents of the folder in `C:\Skyline DataMiner\Webpages\Public` with the contents of the new build folder.
+1. Replace the contents of the folder in `C:\Skyline DataMiner\Webpages\Public` with the contents of the new build folder. Verify synchronization on every Agent, or update each Agent separately on versions without `Public` folder synchronization.
 
 1. Reload the app in the browser. If you still see the old version, clear the browser cache or press Ctrl+F5.
 
 ## Removing an app
 
-1. Delete the build folder from `C:\Skyline DataMiner\Webpages\Public` on every DataMiner Agent where you copied it.
+1. Delete the build folder from `C:\Skyline DataMiner\Webpages\Public` and verify that it is removed from every Agent. On versions without `Public` folder synchronization, delete it separately on each Agent.
 
 1. If you added the app to the landing page, also [delete the low-code app](xref:Deleting_custom_apps) that shows it.
 
 ## Current limitations
 
-The App Agent is available now so you can start building apps while these limitations are addressed in upcoming updates. Planned improvements include Model Context Protocol (MCP) tools for automatic deployment and better data discovery. Until these improvements are available, follow the current deployment steps and limitations below.
+The following limitations apply to the manual `Public` folder deployment described above.
 
-- **Manual deployment**: There is no built-in way to upload or publish an app from DataMiner or from the agent. You need file system access to each DataMiner Agent to copy the build folder.
+- **Manual deployment**: Copy the build folder to the DataMiner Agent. Check synchronization across the cluster as described in [step 2](#step-2-copy-the-build-folder-to-the-dataminer-agent). For the separate upload option planned for web apps 10.7.1, check the package and compatibility requirements in the [release notes](xref:Web_apps_Feature_Release_10.7.1).
 
-- **No native landing page entry**: The app only appears on the landing page if you wrap it in a low-code app as described in [step 4](#step-4-optional-add-the-app-to-the-dataminer-landing-page).
+- **No native landing page entry for a manual deployment**: To show an app copied to `Public` on the landing page, wrap it in a low-code app as described in [step 4](#step-4-optional-add-the-app-to-the-dataminer-landing-page).
 
 - **Public folder**: All files in the `Public` folder can be downloaded without signing in. The data the app shows is protected by the user's session, but the app code itself is not. Never put secrets or sensitive data in the app code.
 
