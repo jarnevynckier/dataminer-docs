@@ -75,9 +75,9 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
    ```text
    Based on reference/inventory.md, create plan.md for a new app called "Signal Chain" that replaces the Visual Overview. Do not write code yet.
 
-   - Make the app generic so it works across any element, service, or view that uses this Visual Overview: read the target object's metadata (such as properties, protocol, parameters, and related items) dynamically, accept the target object ID via URL query parameters (e.g., ?elementId=, ?serviceId=, ?viewId=, or ?objectId=), and show an in-app selector when no query parameter is provided.
+   - Make the app generic so it works across any element, service, or view that uses this Visual Overview: read the target object's metadata (such as properties, protocol, parameters, and related items) dynamically, read context query parameters via URLSearchParams(window.location.search) (e.g., objectId, objectName, elementId, viewId, or serviceId), and show an in-app selector when no query parameter is provided.
    - Use reference/background.svg as the background of the main page, with the device indicators at the same positions as the shapes, also when the window is resized.
-   - Clicking a device opens a side panel with its active alarms and key parameters, instead of opening the element card.
+   - Clicking a device opens a side panel with its active alarms and key parameters, instead of opening the element card (and optionally include a cube:// link to open the item in DataMiner Cube).
    - The switchover button executes the Automation script "Chain_Switchover" and asks for confirmation first.
 
    Split the work into milestones that I can each review against the Visual Overview:
@@ -88,11 +88,11 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
 
    | Visual Overview feature | In the app built by the agent |
    |---|---|
-   | Context placeholders (`[this element]`, `[this service]`, `[this view]`, `[This card object]`, `[property:...]`, `[attachedproperty:...]`) | Dynamic metadata lookup (properties, parameters, and relations) for the target element, service, or view selected in the app or passed via URL query parameters. |
+   | Context placeholders (`[this element]`, `[this service]`, `[this view]`, `[This card object]`, `[property:...]`, `[attachedproperty:...]`) | Dynamic metadata lookup (properties, parameters, and relations) for the target element, service, or view selected in the app or read from `URLSearchParams(window.location.search)` (`objectId`, `objectName`, `elementId`, `viewId`, `serviceId`, etc.). |
    | Shape linked to an element, service, or view | An indicator that shows the alarm state, retrieved with a GQI query and updated in real time. |
    | Shape that displays a parameter value | A value retrieved with a GQI query and updated in real time. |
    | Page navigation and links to other pages | Pages, tabs, or routes in the app. |
-   | Shape that opens an element card | A detail panel in the app. |
+   | Shape that opens an element card | A detail panel in the app, optionally with a [Cube URL](xref:Options_for_opening_DataMiner_Cube#using-a-cube-url-to-connect-to-a-specific-host) such as `cube://<host>?element=<DmaID>/<ElementID>` (or `view=` / `service=`) to open the card in DataMiner Cube. |
    | Shape that executes an Automation script | A button that calls the Automation script and shows its result. |
    | Session variables (SetVar) | Application state, e.g., a selected item. |
    | Background drawing | An SVG or image, with the indicators positioned on top of it. |
@@ -131,12 +131,40 @@ Depending on how users currently open the Visual Overview, choose one of the fol
 
 - **Users open the app directly**: Publish the app as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying) and configure its [security settings](xref:LowCodeApps_security_config). Once published, the app appears automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) for users with permission to access it, or you can share the app URL directly (optionally with a query parameter such as `?serviceId=...` to preselect a specific object; otherwise users can pick the target element, service, or view in the app).
 
-- **Users open the Visual Overview from DataMiner Cube**: Publish the app, and during the transition you can show the new app inside the existing Visual Overview. Add a shape that fills the page, and [link it to a webpage](xref:Linking_a_shape_to_a_webpage) with a "#" in front of the URL, so that the page is displayed inside the shape. Add `?embed` to the URL so that the DataMiner header bar is hidden inside the shape, and use Visio [placeholders](xref:Placeholders_for_variables_in_shape_data_values) (such as `[this ElementID]`, `[this ServiceID]`, `[this ViewID]`, or `[This card objectID]`) to pass the context object identifier in the query string when the Visual Overview is generic. For example:
+- **Users open the Visual Overview from DataMiner Cube**: Publish the app, and during the transition you can embed the new app inside the existing Visual Overview. In Visio, add a full-page rectangle shape with the following shape data fields:
 
-  ```txt
-  #https://my-dma/app/<app-ID>?embed&serviceId=[this ServiceID]
-  ```
+  - **Link**: `#https://<DMAIP>/app/<app-ID>?embed`
+    - The leading `#` displays the app inside the shape ([Linking a shape to a webpage](xref:Linking_a_shape_to_a_webpage)).
+    - [`<DMAIP>`](xref:Placeholders_for_variables_in_shape_data_values#dmaip) resolves dynamically to the certificate address, hostname, or IP address of the connected DataMiner Agent.
+    - `?embed` hides the DataMiner header bar inside the shape.
+    - For a reusable Visio template where the app ID is stored in a custom property on the element, service, or view, use `#https://<DMAIP>/app/[property:<PropertyName>]?embed` and add [`ForcePropertyFromPage`](xref:Overview_of_page_and_shape_options#forcepropertyfrompage) to **Options**.
+  - **Dock**: `Top|Bottom|Left|Right`
+    - Stretches the embedded browser to fill the Cube card when the window is resized ([Docking a shape](xref:Docking_a_shape_to_one_or_more_borders_of_a_Visio_drawing)).
+  - **Options**: `UseEdge|SingleSignOn|DisposeWebBrowserWhenNotSelectedPage=false`
+    - [`UseEdge`](xref:Linking_a_shape_to_a_webpage#useedge) renders the app with Microsoft Edge (WebView2).
+    - [`SingleSignOn`](xref:Linking_a_shape_to_a_webpage#singlesignon) passes Cube SSO authentication to the embedded browser.
+    - [`DisposeWebBrowserWhenNotSelectedPage=false`](xref:Linking_a_shape_to_a_webpage#disposewebbrowserwhennotselectedpage) keeps the app alive when users switch Visio tabs.
+    - Add [`ForcePropertyFromPage`](xref:Overview_of_page_and_shape_options#forcepropertyfrompage) if your **Link** URL uses a `[property:<PropertyName>]` placeholder.
 
-  Depending on the client, users may need to sign in again inside the embedded page. Test this with a regular user account before you roll it out.
+  To pass the target element, view, or service metadata into a generic app, append query parameters with Visio [placeholders](xref:Placeholders_for_variables_in_shape_data_values) to the **Link** URL:
+
+  - **Universal (Element, View, and Service cards)**:
+
+    ```txt
+    #https://<DMAIP>/app/<app-ID>?embed&objectId=[This card objectID]&objectName=[This card object]
+    ```
+
+    `[This card objectID]` resolves to `DmaID/ID` for elements and services, or `ViewID` for views.
+
+  - **Type-specific placeholders**:
+    - Element cards: `[this ElementID]` (`DmaID/ElementID`) and `[this element]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&elementId=[this ElementID]`.
+    - View cards: `[this ViewID]` (`ViewID`) and `[this view]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&viewId=[this ViewID]`.
+    - Service cards: `[this ServiceID]` (`DmaID/ServiceID`) and `[this service]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&serviceId=[this ServiceID]`.
+    - Custom properties: `[property:<PropertyName>]` (with `ForcePropertyFromPage` in **Options**).
+
+  > [!IMPORTANT]
+  > Use `[this ElementID]` (with square brackets) rather than `<ElementID>` unless the shape itself also has an `Element` shape data field.
+
+  Depending on the client and authentication setup, users may need to sign in again inside the embedded page. Test this with a regular user account before you roll it out.
 
 When users have switched over, you can remove the original Visual Overview, or keep only the page that embeds the new app. Store the source workspace of the new app, including `plan.md` and the `reference` folder, in a repository, so that it can be maintained later.
