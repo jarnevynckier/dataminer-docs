@@ -12,8 +12,18 @@ When the [DataMiner App agent](xref:AIAgent_App_Agent) has finished a build, you
 Before you upload the app, verify the build and ZIP package in your workspace:
 
 - The build output contains only static files (`index.html`, JavaScript, CSS, fonts, and images) and uses relative asset paths, e.g., `base: './'` in `vite.config.ts`.
-- An `App.info.json` manifest is present at the root of the ZIP package, containing a unique GUID (`ID`) and required metadata (`Name`, `Color`, `Icon`). See [App.info.json](xref:skyline_dataminer_sdk_web_application_project#appinfojson) for all supported fields.
-- All built assets and `App.info.json` are packaged together into a ZIP file. If the agent has not already created the ZIP file for you, ask the agent to package it or zip the build output folder together with `App.info.json`.
+- An *App.info.json* file is present at the root of the ZIP file, containing the following metadata (see [App.info.json](xref:skyline_dataminer_sdk_web_application_project#appinfojson)):
+
+  - `Name` (required): The display name of the app.
+  - `Color` (required): The accent color, specified as a hexadecimal or RGB string.
+  - `Icon` (required): An icon name prefixed with `ms-Icon--`, or a relative path to an image in the app assets.
+  - `ID` (optional): A GUID identifying the app. If it identifies an existing app, uploading the package will deploy or overwrite a draft version of that app.
+  - `Description` (optional): A summary of the app's functionality.
+  - `DefaultDocument` (optional): The relative or virtual path to the home page in the assets folder.
+  - `Manifest` (optional): The relative path to the web app manifest in the assets folder.
+  - `Sections` (optional): A list of section names for the landing page. If this list is empty, the app will be placed in the section where it was uploaded.
+
+- All built assets and *App.info.json* are packaged together into a ZIP file. If the agent has not already created the ZIP file for you, ask the agent to package it or zip the build output folder together with *App.info.json*.
 
 ## Step 2: Upload the app as a draft
 
@@ -47,7 +57,7 @@ For more details on uploading and landing page sections, see [Uploading and publ
 
 1. Ask the agent for the change, and wait until the new build is ready, the tests pass, and the updated ZIP package is created.
 
-   Make sure `App.info.json` keeps the same `ID` as the existing app.
+   Make sure *App.info.json* keeps the same `ID` as the existing app.
 
 1. Upload the new ZIP file via *Add* > *Upload App* on the landing page.
 

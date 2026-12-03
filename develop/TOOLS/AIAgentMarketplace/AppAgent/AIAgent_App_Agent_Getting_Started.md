@@ -14,7 +14,9 @@ description: "Get started with the DataMiner App agent: check the prerequisites,
 
 ## Installing the agent
 
-1. Install and register the AI Agent marketplace in your AI client as described under [AI Agent marketplace - Getting started](xref:AIAgentMarketplace#getting-started).
+1. Install a supported AI client, such as Visual Studio Code with GitHub Copilot, Claude Code, Cursor, or OpenAI Codex.
+
+1. Register the AI Agent marketplace in your AI client as described under [AI Agent marketplace - Getting started](xref:AIAgentMarketplace#getting-started).
 
 1. Install and activate the `dataminer-apps` plugin.
 

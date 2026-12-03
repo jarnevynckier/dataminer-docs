@@ -17,7 +17,7 @@ flowchart LR
 
 ## A static app hosted by DataMiner
 
-The app is usually a React application built with [Vite](https://vite.dev/), though other frontend technologies that do not rely on server-side rendering can also be used. The production build only contains static files: an `index.html` file and the JavaScript, CSS, font, and image files it uses, built with relative asset paths (such as `base: './'` in Vite) together with an `App.info.json` manifest.
+By default, the agent builds a React application with [Vite](https://vite.dev/). You can also use other client-side technologies that do not rely on server-side rendering. The production build contains static files: an `index.html` file and the JavaScript, CSS, font, and image files it uses, built with relative asset paths (such as `base: './'` in Vite) together with an `App.info.json` manifest.
 
 The build output and `App.info.json` are packaged into a ZIP file and [uploaded via the DataMiner landing page](xref:AIAgent_App_Agent_Deploying) as an [integrated app](xref:Integrated_apps). DataMiner hosts the app without needing any extra server, backend, proxy, or Node.js runtime on the DataMiner Agent.
 
@@ -43,11 +43,11 @@ The app uses the DataMiner API through the bridge for two main data and action p
 | Reading data | Running [GQI](xref:About_GQI) queries through the query session methods of the [DataMiner Web Services API](xref:Using_the_Web_Services_v1). |
 | Changing data | Executing automation scripts with [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput). |
 
-GQI is therefore not a separate API: it is the way the app *reads* data through the Web Services API. The agent deliberately does not use the older Web Services methods that retrieve specific objects directly, e.g., methods to get elements, parameters, or alarms. With GQI, one consistent mechanism covers all data sources, including elements, parameter tables, alarms, services, and DOM instances.
+GQI is therefore not a separate API: it is the way the app *reads* data through the Web Services API. The agent deliberately does not use the older Web Services methods that retrieve specific objects directly, e.g., methods to get elements, parameters, or alarms. GQI covers data sources including elements, parameter tables, alarms, services, DOM instances, and [custom ad hoc data sources](xref:GQI_Ad_hoc_data_sources).
 
 ### Retrieving data
 
-- **While the app is being built**, the agent signs in to your DataMiner System to discover or validate the GQI queries for each data need (using the DataMiner Assistant if enabled).
+- **While the app is being built**, the agent signs in to your DataMiner System to discover or validate the GQI queries for each data need (using [DataMiner Intelligence](xref:DataMiner_Intelligence) if enabled).
 
 - **In the app**, the generated queries are embedded as fixed query definitions. The app opens a query session via the network bridge, retrieves the rows page by page over the bridged WebSocket connection, and, for live data, keeps the session open to receive updates when rows are added, changed, or removed. For standard data-driven apps, no AI is used at runtime unless you explicitly integrate the DataMiner Assistant (see [Integrating the DataMiner Assistant into an app](xref:AIAgent_App_Agent_Example_Assistant)).
 
@@ -55,7 +55,7 @@ This means that the app shows the same data as a low-code app with the same quer
 
 ### Performing actions
 
-When the app needs to change something in DataMiner, it executes an Automation script with the [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput) method via the network bridge and shows the result. For interactive automation scripts, the app can render the script's dialogs in its own user interface and send the user's input back to the script.
+When the app needs to change something in DataMiner, it executes an automation script with the [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput) method via the network bridge and shows the result. For interactive automation scripts, the app can render the script's dialogs in its own user interface and send the user's input back to the script.
 
 ## Testing
 

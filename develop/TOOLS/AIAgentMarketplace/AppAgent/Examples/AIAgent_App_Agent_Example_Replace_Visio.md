@@ -78,7 +78,7 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
    - Make the app generic so it works across any element, service, or view that uses this Visual Overview: read the target object's metadata (such as properties, protocol, parameters, and related items) dynamically, read context query parameters via URLSearchParams(window.location.search) (e.g., objectId, objectName, elementId, viewId, or serviceId), and show an in-app selector when no query parameter is provided.
    - Use reference/background.svg as the background of the main page, with the device indicators at the same positions as the shapes, also when the window is resized.
    - Clicking a device opens a side panel with its active alarms and key parameters, instead of opening the element card (and optionally include a cube:// link to open the item in DataMiner Cube).
-   - The switchover button executes the Automation script "Chain_Switchover" and asks for confirmation first.
+   - The switchover button executes the automation script "Chain_Switchover" and asks for confirmation first.
 
    Split the work into milestones that I can each review against the Visual Overview:
    the layout without live data, then the live alarm colors and values, then the navigation and details panel, then the switchover action.
@@ -95,11 +95,12 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
    | Shape that displays a parameter value | A value retrieved with a GQI query and updated in real time. |
    | Page navigation and links to other pages | Pages, tabs, or routes in the app. |
    | Shape that opens an element card | A detail panel in the app, optionally with a [Cube URL](xref:Options_for_opening_DataMiner_Cube#using-a-cube-url-to-connect-to-a-specific-host) such as `cube://<host>?element=<DmaID>/<ElementID>` (or `view=` / `service=`) to open the card in DataMiner Cube. |
-   | Shape that executes an Automation script | A button that calls the Automation script and shows its result. |
+   | Shape that executes an automation script | A button that calls the automation script and shows its result. |
    | Session variables (SetVar) | Application state, e.g., a selected item. |
    | Background drawing | An SVG or image, with the indicators positioned on top of it. |
 
-   Some Visual Overview features have no direct equivalent and need extra effort, e.g., dynamically generated shapes based on filters, connectivity lines based on DCF connections, or embedded DataMiner Cube components such as trend graphs. Make sure the plan states how these are handled.
+   > [!IMPORTANT]
+   > Some Visual Overview features have no direct equivalent and need extra effort, e.g., dynamically generated shapes based on filters, connectivity lines based on DCF connections, or embedded DataMiner Cube components such as trend graphs. Make sure the plan states how these are handled.
 
 1. Answer the open questions in the plan, and let the agent update it until you agree with it.
 
@@ -109,7 +110,9 @@ Repeat the following for every build milestone in `plan.md`:
 
 1. Ask the agent to implement the next milestone, e.g., "Implement milestone 3 from plan.md".
 
-1. When the agent asks for the URL and credentials of your DataMiner System to discover the queries, provide the details of the non-production system.
+1. When the agent asks to access your DataMiner System to discover the queries, use the non-production system and an approved secure authentication method.
+
+   Do not share credentials in chat.
 
 1. Let the agent finish the implementation, the tests, and the build. Package and upload the build as a draft in DataMiner as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 

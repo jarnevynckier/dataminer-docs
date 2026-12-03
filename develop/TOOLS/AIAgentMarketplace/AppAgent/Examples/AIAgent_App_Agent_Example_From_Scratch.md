@@ -19,9 +19,9 @@ Expected duration: 1 to 2 hours, depending on the number of milestones.
 
 1. Create an empty folder on your computer, e.g., `C:\Apps\site-overview`.
 
-1. Open the folder in Visual Studio Code (*File > Open Folder*).
+1. Open the folder in your AI client, e.g., Visual Studio Code with GitHub Copilot (*File > Open Folder*), Claude Code, Cursor, or OpenAI Codex.
 
-1. Open the Copilot Chat panel, and select *DataMiner App agent* in the agent picker.
+1. Open the chat in your client, and select *DataMiner App agent* in the agent picker.
 
 ## Step 2: Describe the app
 
@@ -44,6 +44,8 @@ Data sources:
 Write-back: none, the app is read-only.
 
 First create plan.md with the pages, the data, the open questions, and the milestones to build the app. Each milestone must give me something I can review in the browser. Do not write code yet.
+
+Do not assume anything. If something in my request is not clear, please ask me so I can refine until everything is clear.
 ```
 
 > [!TIP]
@@ -56,9 +58,9 @@ The agent may ask questions when something is unclear, e.g., which columns to sh
 The agent then asks for:
 
 - The URL of your DataMiner System, e.g., `https://my-dma`.
-- The username and password of the DataMiner user account for the agent (provided outside the chat prompt so credentials do not go through the AI models).
+- Access to a dedicated DataMiner user account for the agent.
 
-The agent uses these to sign in and discover the GQI queries for the sites, elements, and alarms. Your AI client may ask you to allow the commands the agent runs; review and allow them.
+The agent signs in and discovers the GQI queries for the sites, elements, and alarms. Use an approved secure authentication method rather than sharing credentials in chat. Your AI client may ask you to allow the commands the agent runs; review them before allowing them.
 
 ## Step 4: Review the plan
 
@@ -73,7 +75,7 @@ Correct the plan where needed, e.g., "Move the search box to milestone 1, operat
 
 ## Step 5: Build and review one milestone at a time
 
-For every milestone in the plan:
+For every milestone in the plan, start a new chat with the plan and hand-off context:
 
 1. Ask the agent to implement it, e.g., "Implement milestone 1 from plan.md".
 
