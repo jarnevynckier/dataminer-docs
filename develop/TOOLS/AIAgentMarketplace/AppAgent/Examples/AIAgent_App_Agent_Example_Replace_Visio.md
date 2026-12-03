@@ -107,12 +107,12 @@ Repeat the following for every build milestone in `plan.md`:
 
 1. When the agent asks for the URL and credentials of your DataMiner System to discover the queries, provide the details of the non-production system.
 
-1. Let the agent finish the implementation, the tests, and the build. [Deploy the build](xref:AIAgent_App_Agent_Deploying) to the DataMiner Agent.
+1. Let the agent finish the implementation, the tests, and the build. Package and upload the build as a draft in DataMiner as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 
 1. Let the agent compare the new app with the Visual Overview in the browser. For example:
 
    ```text
-   The build of milestone 4 is deployed at https://my-dma/public/signal-chain/index.html.
+   The draft of milestone 4 is uploaded at https://my-dma/app/<app-ID> (replace with your draft app URL).
    Open the Visual Overview and the new app in the browser, take screenshots of both, and compare the alarm color and the values of every device in the inventory.
    Report every difference, and fix the differences that are not intended.
    ```
@@ -127,12 +127,12 @@ For the milestone with actions, such as the switchover, test the action yourself
 
 Depending on how users currently open the Visual Overview, choose one of the following options:
 
-- **Users open the app directly**: Share the sign-in URL of the app, or [add the app to the landing page](xref:AIAgent_App_Agent_Deploying#step-4-optional-add-the-app-to-the-dataminer-landing-page).
+- **Users open the app directly**: Publish the app as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying) and configure its [security settings](xref:LowCodeApps_security_config). Once published, the app appears automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) for users with permission to access it, or you can share the app URL directly.
 
-- **Users open the Visual Overview from DataMiner Cube**: During the transition, you can show the new app inside the existing Visual Overview. Add a shape that fills the page, and [link it to a webpage](xref:Linking_a_shape_to_a_webpage) with a "#" in front of the URL, so that the page is displayed inside the shape. For example:
+- **Users open the Visual Overview from DataMiner Cube**: Publish the app, and during the transition you can show the new app inside the existing Visual Overview. Add a shape that fills the page, and [link it to a webpage](xref:Linking_a_shape_to_a_webpage) with a "#" in front of the URL, so that the page is displayed inside the shape. Add `?embed` to the URL so that the DataMiner header bar is hidden inside the shape. For example:
 
   ```txt
-  #https://my-dma/public/signal-chain/index.html
+  #https://my-dma/app/<app-ID>?embed
   ```
 
   Depending on the client, users may need to sign in again inside the embedded page. Test this with a regular user account before you roll it out.

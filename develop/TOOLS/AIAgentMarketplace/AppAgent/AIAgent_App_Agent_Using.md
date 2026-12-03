@@ -37,7 +37,7 @@ The agent first determines whether you want to create a **new app** or **update*
 
 The agent always asks what the app should do, or what should change. For a new app, it makes sure it knows:
 
-- The **name** of the app. This name is also used for the build folder and the URL of the app.
+- The **name** of the app. This name is shown on the DataMiner landing page and in the header bar.
 - The **key features**: what users need to see and do.
 - The **data sources**: which DataMiner data the app shows, such as elements, parameters, alarms, services, or DOM instances.
 - Any **write-back operations**: actions that change something in DataMiner, such as running an Automation script.
@@ -45,20 +45,20 @@ The agent always asks what the app should do, or what should change. For a new a
 The agent does not add features you did not ask for. The more complete your initial description, the fewer questions it needs to ask. See [Best practices](xref:AIAgent_App_Agent_Best_Practices).
 
 > [!TIP]
-> For anything larger than a small app, ask the agent to [write a plan with milestones](xref:AIAgent_App_Agent_Best_Practices#make-a-plan-and-work-in-milestones) before it writes any code, and review that plan first.
+> For anything larger than a small app, ask the agent to [create a plan with milestones](xref:AIAgent_App_Agent_Best_Practices#make-a-plan-and-work-in-milestones) first (e.g., using Plan mode), and review that plan before implementation starts.
 
 ### 3. Discovering data
 
-To find the data your app needs, the agent asks for the URL of your DataMiner System and the credentials of a DataMiner user account. It uses these once to sign in and ask the DataMiner Assistant to generate a [GQI query](xref:About_GQI) for each data need, e.g., "all active alarms for elements in the Encoders view".
+To find the data your app needs, the agent asks for the URL of your DataMiner System and the credentials of a DataMiner user account. It uses these to sign in and discover the [GQI queries](xref:About_GQI) for each data need, e.g., "all active alarms for elements in the Encoders view" (using DataMiner Assistant if enabled).
 
-The discovered queries are then embedded in the app. The app itself does not use AI at runtime, and it does not store the credentials you provided.
+The discovered queries are then embedded in the app. Unless you explicitly integrate the DataMiner Assistant, the app itself does not use AI at runtime, and it does not store the credentials you provided.
 
 > [!IMPORTANT]
-> Use a non-production DataMiner System and a dedicated account with only the permissions the app needs. The credentials are shared with your AI client in the chat.
+> Credentials are **not** shared in the chat and do **not** go through the AI models. However, the agent session can use the provided credentials to fetch data and perform actions on the connected system. Always use a dedicated account with least-privilege permissions, and preferably use a non-production DataMiner System for development.
 
 ### 4. Implementing the app
 
-The agent creates a React project in a dedicated subfolder of your workspace, and implements the requested features in the DataMiner style. Before it changes code, it reads the relevant skills, e.g., the API skill for DataMiner integration and the frontend skill for the user interface.
+The agent creates a static frontend project in a dedicated subfolder of your workspace (using React by default, though other frontend technologies that do not rely on server-side rendering can also be used) and implements the requested features in the DataMiner style by default. Before it changes code, it reads the relevant skills, e.g., the API skill for DataMiner integration and the frontend skill for the user interface.
 
 The agent can run commands in your workspace, e.g., `npm install` or `npm run build`. Your AI client may ask you to allow these commands.
 
@@ -68,11 +68,11 @@ Every new app comes with [Playwright](https://playwright.dev/) end-to-end tests.
 
 ### 6. Deploying and reviewing
 
-When the build is ready, the agent tells you the name of the build folder and how to open the app. Copy the folder to your DataMiner Agent as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying), and review the app with real data.
+When the build is ready, the agent packages the build output and `App.info.json` into a ZIP file (or provides the build output so you can package it). Upload the ZIP file via the DataMiner landing page, review the draft app with real data, and publish it as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 
 ## Making changes
 
-To change an app later, open the same workspace, select the agent again, and describe the change, e.g., "Add a filter on severity to the alarm list". The agent extends the existing code and tests, rebuilds the app, and you copy the new build folder to the DataMiner Agent again.
+To change an app later, open the same workspace, select the agent again, and describe the change, e.g., "Add a filter on severity to the alarm list". The agent extends the existing code and tests and rebuilds the app so you can upload the updated ZIP package to DataMiner again, test the new draft, and publish it.
 
 If something does not work as expected on the DataMiner System, describe the behavior to the agent, e.g., "The alarm table stays empty after sign-in". The agent can open the app in a browser and inspect the network requests and WebSocket messages to find the cause.
 

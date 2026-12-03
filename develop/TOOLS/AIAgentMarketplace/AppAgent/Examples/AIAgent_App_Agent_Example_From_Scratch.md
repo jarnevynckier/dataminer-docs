@@ -25,7 +25,7 @@ Expected duration: 1 to 2 hours, depending on the number of milestones.
 
 ## Step 2: Describe the app
 
-Enter a prompt that covers the app name, the key features, the data sources, and any write-back operations. For example:
+Switch to **Plan mode** if your AI client supports it, and enter a prompt that covers the app name, the key features, the data sources, and any write-back operations. For example:
 
 ```text
 Create a new app called "Site Overview" for the operators in our NOC. It runs on a large wall screen and on operator desktops.
@@ -43,7 +43,7 @@ Data sources:
 
 Write-back: none, the app is read-only.
 
-Do not write code yet. First create plan.md with the pages, the data, the open questions, and the milestones to build the app. Each milestone must give me something I can review in the browser.
+First create plan.md with the pages, the data, the open questions, and the milestones to build the app. Each milestone must give me something I can review in the browser. Do not write code yet.
 ```
 
 > [!TIP]
@@ -56,9 +56,9 @@ The agent may ask questions when something is unclear, e.g., which columns to sh
 The agent then asks for:
 
 - The URL of your DataMiner System, e.g., `https://my-dma`.
-- The user name and password of the DataMiner user account for the agent.
+- The username and password of the DataMiner user account for the agent (provided outside the chat prompt so credentials do not go through the AI models).
 
-The agent uses these to sign in once and discover the GQI queries for the sites, elements, and alarms. Your AI client may ask you to allow the commands the agent runs; review and allow them.
+The agent uses these to sign in and discover the GQI queries for the sites, elements, and alarms. Your AI client may ask you to allow the commands the agent runs; review and allow them.
 
 ## Step 4: Review the plan
 
@@ -77,11 +77,13 @@ For every milestone in the plan:
 
 1. Ask the agent to implement it, e.g., "Implement milestone 1 from plan.md".
 
-   The first time, the agent creates the project in a subfolder, e.g., `site-overview-app`, and installs the dependencies. For every milestone, it implements the features, creates or extends the Playwright end-to-end tests, runs the tests, and creates the production build. It then reports the name of the build folder, e.g., `site-overview`, and the URL to open the app.
+   The first time, the agent creates the project in a subfolder, e.g., `site-overview-app`, and installs the dependencies. For every milestone, it implements the features, creates or extends the Playwright end-to-end tests, runs the tests, creates the production build, and packages the build output with `App.info.json` into a ZIP file.
 
-1. Copy the build folder to `C:\Skyline DataMiner\Webpages\Public` on the DataMiner Agent.
+1. On the DataMiner landing page, click the arrow next to *Add* > *Upload App*, and select the ZIP file.
 
-1. Open `https://<dma>/auth/?url=%2Fpublic%2Fsite-overview%2Findex.html`, sign in, and check the milestone with real data. For example:
+   The app will be uploaded as a draft and will open automatically in DataMiner.
+
+1. Check the draft milestone with real data. For example:
 
    - Do the site tiles match the views in DataMiner Cube?
    - Does the color of a tile change when an alarm is raised or cleared?
@@ -95,7 +97,7 @@ For more information, see [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 
 ## Step 6: Improve the app
 
-When all milestones are done, ask for further improvements one at a time, and redeploy after each change. For example:
+When all milestones are done, ask for further improvements one at a time, and upload the updated ZIP draft after each change. For example:
 
 ```text
 Add a wall screen mode: a button in the header that hides the search box and the header, and enlarges the tiles. Pressing Esc returns to normal mode.
@@ -107,6 +109,6 @@ In the detail panel, show for each alarm how long it has been active, e.g., "12 
 
 For a larger improvement, ask the agent to add it to `plan.md` as a new milestone first.
 
-## Step 7: Add the app to the landing page
+## Step 7: Publish the app
 
-Optionally, [add the app to the DataMiner landing page](xref:AIAgent_App_Agent_Deploying#step-4-optional-add-the-app-to-the-dataminer-landing-page) by creating a low-code app that shows it full screen.
+When you are ready to make the app available to users, click the *Publish app* icon in the upper-right corner of the header bar, and configure its [security settings](xref:LowCodeApps_security_config). Once published, the app appears automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). See [Deploying an app](xref:AIAgent_App_Agent_Deploying) for more information.
