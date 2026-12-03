@@ -60,7 +60,7 @@ For more details on uploading and landing page sections, see [Uploading and publ
 
 ## Removing an app
 
-You can [delete an integrated app](xref:Deleting_custom_apps) directly from DataMiner:
+You can delete the app from the DataMiner landing page:
 
 1. On the DataMiner landing page, click the ellipsis ("...") button next to the app and select *Delete*.
 

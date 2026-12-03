@@ -45,7 +45,7 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
 
 1. Optionally, add an SVG export of the background, e.g., `reference/background.svg`, if the drawing has a background you want to keep, such as a floor plan or a signal chain diagram. In Visio, remove the DataMiner shapes from a copy of the page, and save the page as SVG via *File > Save As*.
 
-1. Open the workspace folder in your AI client, and select *DataMiner App agent*.
+1. Open the workspace folder in your AI client, select *DataMiner App agent*, and switch to **Plan mode** if your AI client supports it.
 
 1. Enter a prompt that asks for an analysis only. For example:
 
@@ -70,10 +70,10 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
 
 ## Milestone 2: Plan the rebuild
 
-1. Ask the agent to create a plan based on the inventory. For example:
+1. Switch to **Plan mode** if your AI client supports it, and ask the agent to create a plan based on the inventory. For example:
 
    ```text
-   Based on reference/inventory.md, create plan.md for a new app called "Signal Chain" that replaces the Visual Overview. Do not write code yet.
+   Based on reference/inventory.md, create plan.md for a new app called "Signal Chain" that replaces the Visual Overview.
 
    - Make the app generic so it works across any element, service, or view that uses this Visual Overview: read the target object's metadata (such as properties, protocol, parameters, and related items) dynamically, read context query parameters via URLSearchParams(window.location.search) (e.g., objectId, objectName, elementId, viewId, or serviceId), and show an in-app selector when no query parameter is provided.
    - Use reference/background.svg as the background of the main page, with the device indicators at the same positions as the shapes, also when the window is resized.
@@ -83,6 +83,8 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
    Split the work into milestones that I can each review against the Visual Overview:
    the layout without live data, then the live alarm colors and values, then the navigation and details panel, then the switchover action.
    ```
+
+   If your AI client does not have a Plan mode, add "Do not write code yet." to the prompt.
 
 1. Review the plan, and check in particular how the agent translates the Visual Overview features. The following table shows how they are typically translated:
 
@@ -114,7 +116,7 @@ Repeat the following for every build milestone in `plan.md`:
 1. Let the agent compare the new app with the Visual Overview in the browser. For example:
 
    ```text
-   The draft of milestone 4 is uploaded at https://my-dma/app/<app-ID> (replace with your draft app URL).
+   The draft of milestone 4 is uploaded at <draft-app-URL> (copy the draft URL from your browser after uploading the ZIP).
    Open the Visual Overview and the new app in the browser, take screenshots of both, and compare the alarm color and the values of every device in the inventory.
    Report every difference, and fix the differences that are not intended.
    ```

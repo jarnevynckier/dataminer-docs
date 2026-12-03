@@ -35,7 +35,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
 1. Create an empty workspace folder, e.g., `C:\Apps\order-tracker`, and open it in your AI client.
 
-1. Select *DataMiner App agent*.
+1. Select *DataMiner App agent* and switch to **Plan mode** if your AI client supports it.
 
 1. Enter a prompt that asks for an analysis only. For example:
 
@@ -69,10 +69,10 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
 ## Milestone 2: Plan the rebuild
 
-1. Ask the agent to create a plan based on the inventory. For example:
+1. Switch to **Plan mode** if your AI client supports it, and ask the agent to create a plan based on the inventory. For example:
 
    ```text
-   Based on reference/inventory.md, create plan.md for a new app called "Order Tracker" that replaces the low-code app. Do not write code yet.
+   Based on reference/inventory.md, create plan.md for a new app called "Order Tracker" that replaces the low-code app.
 
    Keep the same functionality and data. In addition:
    - The details panel should open without reloading the table.
@@ -82,6 +82,8 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
    the Orders page read-only, then the filters and details panel, then the Cancel order action, then the Planning page and the improvements.
    For each milestone, describe what I should compare with the low-code app.
    ```
+
+   If your AI client does not have a Plan mode, add "Do not write code yet." to the prompt.
 
 1. Review the plan, and check in particular how the agent translates the low-code app concepts. The following table shows how they are typically translated:
 
@@ -110,7 +112,7 @@ Repeat the following for every build milestone in `plan.md`:
 1. Let the agent compare the new app with the low-code app in the browser. For example:
 
    ```text
-   The draft of milestone 3 is uploaded at https://my-dma/app/<new-app-ID> (replace with your draft app URL).
+   The draft of milestone 3 is uploaded at <draft-app-URL> (copy the draft URL from your browser after uploading the ZIP).
    Open the low-code app and the new app in the browser, and compare the Orders page:
    - Take screenshots of both, with the same filter.
    - Check that both show the same rows, columns, and values.
@@ -136,9 +138,6 @@ To switch users over to the new integrated app:
    The new app will appear automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) for users with permission to access it.
 
 1. Once users have switched over, retire or unpublish (or [delete](xref:Deleting_custom_apps)) the old low-code app.
-
-> [!TIP]
-> Only if users rely on bookmarks to the exact legacy low-code app URL and you must preserve that URL, replace the content of the existing low-code app with a [web component](xref:DashboardWeb) pointing to the new app instead, and remove the old pages.
 
 When the new app has been in use for a while without issues:
 

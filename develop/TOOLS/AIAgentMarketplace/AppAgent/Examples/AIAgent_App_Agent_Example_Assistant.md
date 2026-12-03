@@ -43,12 +43,12 @@ Start with the chat panel or a contextual action: these are the easiest for user
 
 ## Step 3: Plan the integration in milestones
 
-1. Open the workspace of your app in your AI client, and select *DataMiner App agent*.
+1. Open the workspace of your app in your AI client, select *DataMiner App agent*, and switch to **Plan mode** if your AI client supports it.
 
-1. Describe the integration you want, and ask for a plan first. Replace the agent name and items with your own. For example, for a chat panel and a contextual action:
+1. Describe the integration you want, and ask the agent to update `plan.md` first. Replace the agent name and items with your own. For example, for a chat panel and a contextual action:
 
    ```text
-   I want to add my DataMiner Assistant agent "NOC Advisor" to this app. Do not write code yet. Add the integration to plan.md as new milestones:
+   I want to add my DataMiner Assistant agent "NOC Advisor" to this app. Add the integration to plan.md as new milestones:
 
    1. A chat panel: an Assistant button in the header opens a side panel with suggested questions and free input. Every question goes to the agent in the same conversation. Show that the answers come from the agent, a loading state with the progress steps, and an error message with Try again.
    2. Screen context: every question also contains the context of the screen (the selected site and its active alarms).
@@ -56,6 +56,8 @@ Start with the chat panel or a contextual action: these are the easiest for user
 
    The rest of the app must keep working if the Assistant is not available.
    ```
+
+   If your AI client does not have a Plan mode, add "Do not write code yet." to the prompt.
 
 1. Review the plan. Make sure the first milestone is small: a working connection with the Assistant agent is the basis for everything else.
 
